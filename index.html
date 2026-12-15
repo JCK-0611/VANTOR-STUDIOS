@@ -1,13 +1,10 @@
-
-Index
- · HTML
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VANTOR Studios</title>
-<meta name="claude:search" content="한국 프로그래머들이 만든 게임 회사 VANTOR Studios 소개 페이지. 한국어와 영어 전환, 라이트와 다크 모드, 번호가 붙은 전체 화면 메뉴, FPS, 레이싱, RPG 등 장르 소개, 트레일러 영상, 슬로건 CREATE. COMPETE. CONQUER., 하는 일, 게임 소식 자리, 디스코드와 유튜브 링크, 이메일 문의 양식이 있는 네이비 색상의 한 페이지 게임 스튜디오 홈페이지입니다.">
+<meta name="claude:search" content="한국 프로그래머들이 만든 게임 회사 VANTOR Studios 소개 페이지. 한국어와 영어 전환, 라이트와 다크 모드, 번호가 붙은 전체 화면 메뉴, FPS, 레이싱, RPG, 공부용 웹 등 장르 소개, 트레일러 영상, 슬로건 CREATE. COMPETE. CONQUER., 하는 일, 게임 소식 자리, 디스코드, 유튜브, 깃허브 링크, 이메일 문의 양식이 있는 네이비 색상의 한 페이지 게임 스튜디오 홈페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
@@ -81,14 +78,16 @@ h2::after{content:"";display:block;width:56px;height:5px;margin-top:14px;backgro
 .games p{margin:0 0 26px;color:#c9d6ee;max-width:32em}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 30px}
 .slot{aspect-ratio:4/3;border:1px solid #3a5288;display:grid;place-items:center;color:#fff;font:700 24px/1.3 var(--disp);letter-spacing:.06em;background:rgba(255,255,255,.05);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
-.slot.more{border-style:dashed;color:#8fa6cf;font-size:18px}
+a.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;padding:8px}
+a.slot:hover{border-color:var(--sig);background:rgba(61,123,255,.14)}
+.slot small{font:500 13px/1.45 "Noto Sans KR",sans-serif;letter-spacing:0;color:#c9d6ee;padding:0 6px}
 .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
 form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-weight:500}
 input,textarea{font:inherit;padding:13px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
 input:focus,textarea:focus{border-color:var(--sig)}
 textarea{min-height:150px;resize:vertical}
-.send{justify-self:start;background:var(--sig);color:#fff;border-color:var(--sig)}
+.send{justify-self:start;background:var(--sig);color:#fff;border-color:var(--sig);padding:4px 18px 4px 12px;border-width:1px}
 .ch{display:grid;gap:12px;align-content:start}
 .ch a,.ch button{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 16px/1.4 inherit;font-family:inherit;text-align:left;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:16px 18px;cursor:pointer;width:100%}
 .ch a:hover,.ch button:hover{border-color:var(--sig)}
@@ -188,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="games">
         <h3 data-i="games_t"></h3>
         <p data-i="games_p"></p>
-        <div class="slots"><div class="slot">FPS</div><div class="slot" data-i="g_drive"></div><div class="slot">RPG</div><div class="slot more" data-i="g_more"></div></div>
+        <div class="slots"><div class="slot">FPS</div><div class="slot" data-i="g_drive"></div><a class="slot" href="https://jeyoon-and-friends-v1.web.app/" target="_blank" rel="noopener"><span>RPG</span><small data-i="g_rpg"></small><small style="color:#8fa6cf" data-i="g_rpg_by"></small></a><a class="slot" href="https://studyos-nine-gilt.vercel.app/" target="_blank" rel="noopener"><span data-i="g_more"></span><small data-i="g_study"></small></a></div>
         <a class="btn" href="https://www.youtube.com/@overdrivingkoreans" target="_blank" rel="noopener" data-i="yt2"></a>
       </div>
     </div>
@@ -196,16 +195,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section id="contact" class="alt">
     <div class="wrap">
       <h2 data-i="c_h"></h2>
+      <p data-i="c_join" style="margin:-14px 0 32px;font-size:19px;color:var(--mute)"></p>
       <div class="contact">
         <form id="f" onsubmit="return false">
           <label><span data-i="c_name"></span><input id="n" type="text" autocomplete="name"></label>
           <label><span data-i="c_msg"></span><textarea id="m"></textarea></label>
-          <a class="btn send" id="s" href="mailto:flameflags676767@gmail.com" data-i="c_send"></a>
+          <a class="btn send" id="s" href="mailto:flameflags676767@gmail.com,ukyeong1234@gmail.com" data-i="c_send"></a>
         </form>
         <div class="ch">
-          <button type="button" id="cp"><span><small data-i="c_mail"></small>flameflags676767@gmail.com</span><b id="cpl" data-i="copy"></b></button>
           <a href="https://discord.gg/a86FJyfwU" target="_blank" rel="noopener"><span><small data-i="c_or"></small><span data-i="dc"></span></span></a>
           <a href="https://www.youtube.com/@overdrivingkoreans" target="_blank" rel="noopener"><span><small>YouTube</small>@overdrivingkoreans</span></a>
+          <a href="https://github.com/6to90" target="_blank" rel="noopener"><span><small>GitHub</small>6to90</span></a>
+          <a href="https://github.com/flameflags676767-beep" target="_blank" rel="noopener"><span><small>GitHub</small>flameflags676767-beep</span></a>
+          <a href="https://github.com/JCK-0611" target="_blank" rel="noopener"><span><small>GitHub</small>JCK-0611</span></a>
         </div>
       </div>
     </div>
@@ -234,8 +236,8 @@ do1_t:"기획",do1_p:"플레이하는 사람이 가장 재미있어할 핵심을
 do2_t:"개발",do2_p:"직접 플레이해 보며 만들고, 어색한 부분은 바로 고칩니다.",
 do3_t:"공개",do3_p:"완성된 게임과 만드는 과정을 유튜브에서 보여드립니다.",
 games_h:"우리의 게임",games_t:"FPS, 레이싱, RPG 그리고 더 많은 게임을 만들어요",
-games_p:"새 게임과 업데이트 소식은 유튜브 채널에 가장 먼저 올라옵니다.",g_drive:"레이싱",g_more:"그리고 더",
-c_h:"문의하기",c_name:"이름",c_msg:"하고 싶은 말",c_send:"메일 보내기",c_mail:"이메일",copy:"복사",copied:"복사했어요",top:"맨 위로",subj:"VANTOR Studios 문의"},
+games_p:"새 게임과 업데이트 소식은 유튜브 채널에 가장 먼저 올라옵니다.",g_drive:"레이싱",g_rpg:"다양한 월드를 탐험하며 친구와 우정을 쌓아보세요",g_rpg_by:"만든 사람: jeyoon",g_more:"공부용 웹",g_study:"문제를 풀고 취약단원을 AI랑 함께 공부해보세요!",
+c_h:"문의하기",c_join:"우리와 함께 하고 싶으면 문의하십시오.",c_name:"이름",c_msg:"하고 싶은 말",c_send:"메일 보내기",c_mail:"이메일",copy:"복사",copied:"복사했어요",top:"맨 위로",subj:"VANTOR Studios 문의"},
 en:{nav_about:"About",nav_trailer:"Trailer",tr_h:"Trailer",tr_empty:"Our trailer video is on the way",nav_games:"Games",nav_contact:"Contact",nav_dc:"Discord",dc:"Join our Discord",c_or:"You can also talk with us on Discord.",
 m1:"Company home",m2:"Watch the trailer",m3:"What we do",m4:"Games we make",m5:"Join the community",m6:"Videos and news",m7:"Message us",
 h1:"VANTOR Studios<br>by Korean programmers",
@@ -246,10 +248,10 @@ do1_t:"Design",do1_p:"We first decide the core idea that players will enjoy the 
 do2_t:"Build",do2_p:"We play as we build, and fix anything that feels off right away.",
 do3_t:"Share",do3_p:"We show finished games and how we make them on YouTube.",
 games_h:"Our games",games_t:"We make FPS, driving, RPG, and more",
-games_p:"News about new games and updates appears on our YouTube channel first.",g_drive:"Driving",g_more:"And more",
-c_h:"Contact us",c_name:"Name",c_msg:"Your message",c_send:"Send email",c_mail:"Email",copy:"Copy",copied:"Copied",top:"Back to top",subj:"Message to VANTOR Studios"}
+games_p:"News about new games and updates appears on our YouTube channel first.",g_drive:"Driving",g_rpg:"Explore many worlds and build friendships with your friends",g_rpg_by:"Made by jeyoon",g_more:"Study web",g_study:"Solve problems and study your weak units with AI!",
+c_h:"Contact us",c_join:"If you want to join us, contact us.",c_name:"Name",c_msg:"Your message",c_send:"Send email",c_mail:"Email",copy:"Copy",copied:"Copied",top:"Back to top",subj:"Message to VANTOR Studios"}
 };
-var lang="ko",EM="flameflags676767@gmail.com";
+var lang="ko",EM="flameflags676767@gmail.com,ukyeong1234@gmail.com";
 function mail(){
   var n=document.getElementById("n").value,m=document.getElementById("m").value;
   var b=(n?n+"\n\n":"")+m;
@@ -265,11 +267,6 @@ function setLang(l){
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
 document.getElementById("n").addEventListener("input",mail);
 document.getElementById("m").addEventListener("input",mail);
-document.getElementById("cp").addEventListener("click",function(){
-  var l=document.getElementById("cpl");
-  function ok(){l.textContent=T[lang].copied;setTimeout(function(){l.textContent=T[lang].copy},1600)}
-  try{navigator.clipboard.writeText(EM).then(ok,function(){})}catch(e){}
-});
 var root=document.documentElement;
 document.getElementById("th").addEventListener("click",function(){
   var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
