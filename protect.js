@@ -1,4 +1,4 @@
-(function () {
+function () {
   var home = document.getElementById("home");
   if (!home) return;
   var s = document.createElement("section");
