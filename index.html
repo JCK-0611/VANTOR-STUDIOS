@@ -4,6 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VANTOR Studios</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="VANTOR Studios - 한국 프로그래머들이 만드는 게임">
+<meta property="og:title" content="VANTOR Studios">
+<meta property="og:description" content="CREATE. COMPETE. CONQUER.">
+<script>
+(function () {
+  function stop(e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return false;
+  }
+
+  function isBlocked(e) {
+    var code = e.code || "";
+    var key = (e.key || "").toLowerCase();
+    var n = e.keyCode;
+    function is(letter) {
+      return code === "Key" + letter.toUpperCase() ||
+             key === letter || n === letter.toUpperCase().charCodeAt(0);
+    }
+    var c = e.ctrlKey || e.metaKey;
+    if (code === "F12" || key === "f12" || n === 123) return true;
+    if (c && e.shiftKey && (is("i") || is("j") || is("c") || is("k"))) return true;
+    if (e.metaKey && e.altKey && (is("i") || is("j") || is("c") || is("u"))) return true;
+    if (c && (is("u") || is("s"))) return true;
+    return false;
+  }
+
+  ["keydown", "keypress", "keyup"].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (isBlocked(e)) return stop(e);
+    }, true);
+  });
+  window.addEventListener("contextmenu", stop, true);
+
+  // 개발자 도구가 열려 debugger에서 멈췄다가 풀리면 화면을 가림
+  var locked = false;
+  setInterval(function () {
+    if (locked || document.hidden) return;
+    var t = performance.now();
+    debugger;
+    if (performance.now() - t > 200 && document.body) {
+      locked = true;
+      document.body.innerHTML =
+        '<div style="position:fixed;inset:0;background:#0e2247;color:#fff;display:grid;place-items:center;font:700 20px sans-serif;text-align:center;padding:24px">개발자 도구를 닫고 새로고침해 주세요.</div>';
+    }
+  }, 1000);
+})();
+</script>
 <meta name="claude:search" content="VANTOR Studios is a game studio made by Korean programmers. One-page navy site with a Korean/English language switch, a numbered full-screen menu, light and dark modes, a trailer area, an updates feed, an announcements board, the slogan CREATE. COMPETE. CONQUER., what we do, a VANTOR Publishing page that lists games by genre (Education, RPG, FPS, Driving, Rhythm, Action, Adventure) with search, Discord, YouTube and GitHub links, and an email contact form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,6 +322,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a class="mi" href="#publishing"><span class="n">08</span><span><b>PUBLISHING</b><small data-i="m8"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
 </div>
 <script>
+// 게임, 업데이트, 공지는 이 파일만 고치면 돼요.
+/* How to add a game: add one line to the GAMES list below.
+   cat: edu | rpg | fps | drive | rhythm | action | adv
+   title: {ko:"optional Korean name",en:"Game name"}, ko (optional) / en: one-line description, url: game address */
+var GAMES=[
+{cat:"edu",title:{ko:"\uacf5\ubd80\uc6a9 \uc6f9",en:"Study web"},ko:"\ubb38\uc81c\ub97c \ud480\uace0 \ucde8\uc57d\ub2e8\uc6d0\uc744 AI\ub791 \ud568\uaed8 \uacf5\ubd80\ud574\ubcf4\uc138\uc694!",en:"Solve problems and study your weak units with AI!",url:"https://studyos-nine-gilt.vercel.app/"},
+{cat:"rpg",title:{ko:"Jeyoon & Friends",en:"Jeyoon & Friends"},ko:"\ub2e4\uc591\ud55c \uc6d4\ub4dc\ub97c \ud0d0\ud5d8\ud558\uba70 \uce5c\uad6c\uc640 \uc6b0\uc815\uc744 \uc313\uc544\ubcf4\uc138\uc694",en:"Explore many worlds and build friendships with your friends",url:"https://jeyoon-and-friends-v1.web.app/"}
+];
+/* How to post an update: add one entry at the top of UPDATES (newest first).
+   Example: {date:"2026-12-20",title:{ko:"optional",en:"Title"},text:{ko:"optional",en:"Text"},url:"https://optional-link"}, */
+var UPDATES=[
+];
+/* How to post an announcement: add one entry at the top of NOTICES (newest first).
+   Example: {date:"2026-12-20",title:{ko:"optional",en:"Title"},text:{ko:"optional",en:"Text"},url:"https://optional-link"}, */
+var NOTICES=[
+{date:"2026-12-16",title:{ko:"\uc6b0\ub9ac\uc758 \uccab FPS \uac8c\uc784",en:"Our first FPS game"},text:{ko:"\uc6b0\ub9ac \ud68c\uc0ac \uccab \ubc88\uc9f8 FPS \uac8c\uc784\uc774 1\uc6d4 \ud6c4\ubc18\uc5d0 \ub098\uc635\ub2c8\ub2e4! \ub9ce\uc740 \uad00\uc2ec \ubd80\ud0c1\ub4dc\ub824\uc694!",en:"Our company's first FPS game is coming out in late January! Please look forward to it!"}},
+];
+</script>
+<script>
 var T={
 ko:{nav_nt:"\uacf5\uc9c0",nt_h:"\uacf5\uc9c0\uc0ac\ud56d",nt_empty:"\uc544\uc9c1 \uc62c\ub77c\uc628 \uacf5\uc9c0\uac00 \uc5c6\uc5b4\uc694",nav_up:"\uc5c5\ub370\uc774\ud2b8",up_h:"\uc5c5\ub370\uc774\ud2b8",up_empty:"\uc544\uc9c1 \uc62c\ub77c\uc628 \uc5c5\ub370\uc774\ud2b8\uac00 \uc5c6\uc5b4\uc694",up_more:"\uc790\uc138\ud788 \ubcf4\uae30",pub_search:"\uac8c\uc784 \ucc3e\uae30",pub_nores:"\uac80\uc0c9 \uacb0\uacfc\uac00 \uc5c6\uc5b4\uc694.",pub_back:"← VANTOR Studios\ub85c \ub3cc\uc544\uac00\uae30",pub_p:"VANTOR Publishing\uc5d0\uc11c \uacf5\uac1c\ud558\ub294 \uac8c\uc784\uc774\uc5d0\uc694. \uc7a5\ub974\ub97c \uace8\ub77c \ubcf4\uc138\uc694.",pub_none:"\uc544\uc9c1 \uc774 \uc7a5\ub974\uc758 \uac8c\uc784\uc774 \uc5c6\uc5b4\uc694. \uace7 \uc62c\ub77c\uc640\uc694!",pub_play:"\uc5f4\uae30",m8:"VANTOR\uac00 \ub9cc\ub4e0 \uac8c\uc784 \ubaa8\uc74c",nav_about:"\uc18c\uac1c",nav_trailer:"\ud2b8\ub808\uc77c\ub7ec",tr_h:"\ud2b8\ub808\uc77c\ub7ec",tr_empty:"\ud2b8\ub808\uc77c\ub7ec \uc601\uc0c1\uc744 \uc900\ube44\ud558\uace0 \uc788\uc5b4\uc694",nav_games:"\uac8c\uc784",nav_contact:"\ubb38\uc758\ud558\uae30",nav_dc:"\ub514\uc2a4\ucf54\ub4dc",dc:"\ub514\uc2a4\ucf54\ub4dc \ucc38\uc5ec\ud558\uae30",c_or:"\ub514\uc2a4\ucf54\ub4dc\uc5d0\uc11c\ub3c4 \uc774\uc57c\uae30\ud560 \uc218 \uc788\uc5b4\uc694.",
 m1:"\ud68c\uc0ac \ub300\ud45c \ud654\uba74",m2:"\ud2b8\ub808\uc77c\ub7ec \uc601\uc0c1",m3:"\ud558\ub294 \uc77c \ubc0f \uc18c\uac1c",m4:"\ub9cc\ub4e4\uace0 \uc788\ub294 \uac8c\uc784",m5:"\ub514\uc2a4\ucf54\ub4dc \ucee4\ubba4\ub2c8\ud2f0",m6:"\uc601\uc0c1\uacfc \uc18c\uc2dd",m7:"\ubb38\uc758 \ubc0f \uba54\uc77c",
@@ -340,13 +408,6 @@ var TRAILER="",POSTER="";
   else{el=document.createElement("video");el.src=TRAILER;el.controls=true;el.playsInline=true;el.preload="metadata";if(POSTER)el.poster=POSTER}
   tv.appendChild(el);document.getElementById("tve").hidden=true;
 })();
-/* How to add a game: add one line to the GAMES list below.
-   cat: edu | rpg | fps | drive | rhythm | action | adv
-   title: {ko:"optional Korean name",en:"Game name"}, ko (optional) / en: one-line description, url: game address */
-var GAMES=[
-{cat:"edu",title:{ko:"\uacf5\ubd80\uc6a9 \uc6f9",en:"Study web"},ko:"\ubb38\uc81c\ub97c \ud480\uace0 \ucde8\uc57d\ub2e8\uc6d0\uc744 AI\ub791 \ud568\uaed8 \uacf5\ubd80\ud574\ubcf4\uc138\uc694!",en:"Solve problems and study your weak units with AI!",url:"https://studyos-nine-gilt.vercel.app/"},
-{cat:"rpg",title:{ko:"Jeyoon & Friends",en:"Jeyoon & Friends"},ko:"\ub2e4\uc591\ud55c \uc6d4\ub4dc\ub97c \ud0d0\ud5d8\ud558\uba70 \uce5c\uad6c\uc640 \uc6b0\uc815\uc744 \uc313\uc544\ubcf4\uc138\uc694",en:"Explore many worlds and build friendships with your friends",url:"https://jeyoon-and-friends-v1.web.app/"}
-];
 var CATS=[["all","\uc804\uccb4","All"],["edu","\uc5d0\ub4c0\ucf00\uc774\uc158","Education"],["rpg","RPG","RPG"],["fps","FPS","FPS"],["drive","\ub4dc\ub77c\uc774\ube59","Driving"],["rhythm","\ub9ac\ub4ec","Rhythm"],["action","\uc561\uc158","Action"],["adv","\uc5b4\ub4dc\ubca4\ucc98","Adventure"]];
 var cat="all";
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
@@ -363,15 +424,6 @@ function renderPub(){
 }
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){cat=b.dataset.c;renderPub()}});
 document.getElementById("q").addEventListener("input",renderPub);
-/* How to post an update: add one entry at the top of UPDATES (newest first).
-   Example: {date:"2026-12-20",title:{ko:"optional",en:"Title"},text:{ko:"optional",en:"Text"},url:"https://optional-link"}, */
-var UPDATES=[
-];
-/* How to post an announcement: add one entry at the top of NOTICES (newest first).
-   Example: {date:"2026-12-20",title:{ko:"optional",en:"Title"},text:{ko:"optional",en:"Text"},url:"https://optional-link"}, */
-var NOTICES=[
-{date:"2026-12-16",title:{ko:"\uc6b0\ub9ac\uc758 \uccab FPS \uac8c\uc784",en:"Our first FPS game"},text:{ko:"\uc6b0\ub9ac \ud68c\uc0ac \uccab \ubc88\uc9f8 FPS \uac8c\uc784\uc774 1\uc6d4 \ud6c4\ubc18\uc5d0 \ub098\uc635\ub2c8\ub2e4! \ub9ce\uc740 \uad00\uc2ec \ubd80\ud0c1\ub4dc\ub824\uc694!",en:"Our company's first FPS game is coming out in late January! Please look forward to it!"}},
-];
 function renderNt(){
   var box=document.getElementById("nts");
   if(!NOTICES.length){box.innerHTML='<div class="upe">'+T[lang].nt_empty+'</div>';return}
@@ -393,6 +445,42 @@ function route(){
   if(p){scrollTo(0,0)}else if(h.length>1){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}
 }
 addEventListener("hashchange",route);route();
+</script>
+<script>
+// VANTOR FPS 출시 D-day. 날짜가 바뀌면 아래 한 줄만 고치면 돼요.
+var RELEASE_DATE = "2027-01-22";
+
+(function () {
+  var home = document.getElementById("home");
+  if (!home) return;
+  var s = document.createElement("section");
+  s.id = "dday";
+  s.style.cssText = "padding:48px 0 8px";
+  s.innerHTML = '<div class="wrap"><div class="upbox" style="min-height:0;text-align:center;gap:10px">' +
+    '<div id="dd-t" style="color:#8fb2ff;font-weight:800;letter-spacing:.06em"></div>' +
+    '<div id="dd-n" style="font:700 clamp(56px,12vw,120px)/1 var(--disp)"></div>' +
+    '<div id="dd-c" style="font:500 clamp(18px,3vw,26px)/1.4 var(--disp);font-variant-numeric:tabular-nums"></div>' +
+    '<div id="dd-d" style="color:#c9d6ee"></div></div></div>';
+  home.insertBefore(s, home.firstElementChild);
+
+  var DAY = 86400000, KST = 9 * 3600000;
+  var target = Date.parse(RELEASE_DATE + "T00:00:00+09:00");
+  function $(id) { return document.getElementById(id); }
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var ko = document.documentElement.lang !== "en", now = Date.now();
+    var days = Math.round((target + KST) / DAY) - Math.floor((now + KST) / DAY);
+    var left = Math.max(0, Math.floor((target - now) / 1000));
+    $("dd-t").textContent = ko ? "VANTOR 첫 FPS 게임 출시" : "VANTOR's first FPS game";
+    $("dd-n").textContent = days > 0 ? "D-" + days : days === 0 ? "D-DAY" : (ko ? "출시!" : "OUT NOW!");
+    $("dd-c").textContent = left ? Math.floor(left / 86400) + (ko ? "일 " : "d ") +
+      p(Math.floor(left / 3600) % 24) + ":" + p(Math.floor(left / 60) % 60) + ":" + p(left % 60) : "";
+    $("dd-d").textContent = RELEASE_DATE.replace(/-/g, ".") + " (KST)";
+  }
+  tick();
+  setInterval(tick, 1000);
+  new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
 </script>
 </body>
 </html>
