@@ -1,12 +1,10 @@
-Index
- · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VANTOR Studios</title>
-<meta name="claude:search" content="VANTOR Studios is a game studio made by Korean programmers. One-page navy site with a numbered full-screen menu, light and dark modes, a trailer area, an updates feed, the slogan CREATE. COMPETE. CONQUER., what we do, a VANTOR Publishing page that lists games by genre (Education, RPG, FPS, Driving, Rhythm, Action, Adventure) with search, Discord, YouTube and GitHub links, and an email contact form.">
+<meta name="claude:search" content="VANTOR Studios is a game studio made by Korean programmers. One-page navy site with a numbered full-screen menu, light and dark modes, a trailer area, an updates feed, an announcements board, the slogan CREATE. COMPETE. CONQUER., what we do, a VANTOR Publishing page that lists games by genre (Education, RPG, FPS, Driving, Rhythm, Action, Adventure) with search, Discord, YouTube and GitHub links, and an email contact form.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
@@ -162,6 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="link" href="#about" data-i="nav_about"></a>
       <a class="link" href="#trailer" data-i="nav_trailer"></a>
       <a class="link" href="#updates" data-i="nav_up"></a>
+      <a class="link" href="#notice" data-i="nav_nt"></a>
       <a class="link" href="#publishing" data-i="nav_games"></a>
       <a class="link" href="https://discord.gg/a86FJyfwU" target="_blank" rel="noopener" data-i="nav_dc"></a>
       <a class="link" href="#contact" data-i="nav_contact"></a>
@@ -204,6 +203,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <h2 data-i="up_h"></h2>
       <div class="upbox" id="ups"></div>
+    </div>
+  </section>
+  <section id="notice" class="alt">
+    <div class="wrap">
+      <h2 data-i="nt_h"></h2>
+      <div class="upbox" id="nts"></div>
     </div>
   </section>
   <section id="about">
@@ -265,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div>
 <script>
 var T={
-en:{nav_up:"Updates",up_h:"Updates",up_empty:"No updates yet",up_more:"Read more",pub_search:"Search games",pub_nores:"No results found.",pub_back:"← Back to VANTOR Studios",pub_p:"Games published by VANTOR Publishing. Pick a genre.",pub_none:"No games in this genre yet. Coming soon!",pub_play:"Open",m8:"All the games we publish",nav_about:"About",nav_trailer:"Trailer",tr_h:"Trailer",tr_empty:"Our trailer video is on the way",nav_games:"Games",nav_contact:"Contact",nav_dc:"Discord",dc:"Join our Discord",c_or:"You can also talk with us on Discord.",
+en:{nav_nt:"Notices",nt_h:"Announcements",nt_empty:"No announcements yet",nav_up:"Updates",up_h:"Updates",up_empty:"No updates yet",up_more:"Read more",pub_search:"Search games",pub_nores:"No results found.",pub_back:"← Back to VANTOR Studios",pub_p:"Games published by VANTOR Publishing. Pick a genre.",pub_none:"No games in this genre yet. Coming soon!",pub_play:"Open",m8:"All the games we publish",nav_about:"About",nav_trailer:"Trailer",tr_h:"Trailer",tr_empty:"Our trailer video is on the way",nav_games:"Games",nav_contact:"Contact",nav_dc:"Discord",dc:"Join our Discord",c_or:"You can also talk with us on Discord.",
 m1:"Company home",m2:"Watch the trailer",m3:"What we do",m4:"Games we make",m5:"Join the community",m6:"Videos and news",m7:"Message us",
 h1:"VANTOR Studios<br>by Korean programmers",
 hero_p:"Find our games and news on YouTube and Discord.",
@@ -287,7 +292,7 @@ function mail(){
 function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=T[l][e.dataset.i]});
-  mail();document.getElementById("q").placeholder=T[l].pub_search;renderPub();renderUp();
+  mail();document.getElementById("q").placeholder=T[l].pub_search;renderPub();renderUp();renderNt();
 }
 document.getElementById("n").addEventListener("input",mail);
 document.getElementById("m").addEventListener("input",mail);
@@ -343,6 +348,15 @@ document.getElementById("q").addEventListener("input",renderPub);
    Example: {date:"2026-12-20",title:{en:"Title"},text:{en:"Text"},url:"https://optional-link"}, */
 var UPDATES=[
 ];
+/* How to post an announcement: add one entry at the top of NOTICES (newest first).
+   Example: {date:"2026-12-20",title:{en:"Title"},text:{en:"Text"},url:"https://optional-link"}, */
+var NOTICES=[
+];
+function renderNt(){
+  var box=document.getElementById("nts");
+  if(!NOTICES.length){box.innerHTML='<div class="upe">'+T[lang].nt_empty+'</div>';return}
+  box.innerHTML=NOTICES.map(function(u){return '<article class="up"><time>'+esc(u.date)+'</time><h3>'+esc(u.title[lang])+'</h3><p>'+esc(u.text[lang])+'</p>'+(u.url?'<a href="'+esc(u.url)+'" target="_blank" rel="noopener">'+T[lang].up_more+' \u2192</a>':'')+'</article>'}).join("");
+}
 function renderUp(){
   var box=document.getElementById("ups");
   if(!UPDATES.length){box.innerHTML='<div class="upe">'+T[lang].up_empty+'</div>';return}
