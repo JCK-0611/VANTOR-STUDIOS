@@ -27,6 +27,8 @@
     }, true);
   });
   window.addEventListener("contextmenu", stop, true);
+
+  // 개발자 도구가 열려 debugger에서 멈췄다가 풀리면 화면을 가림
   var locked = false;
   setInterval(function () {
     if (locked || document.hidden) return;
