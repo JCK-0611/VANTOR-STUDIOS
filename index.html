@@ -478,19 +478,32 @@ var RELEASE_DATE = "2027-01-22";
 })();
 </script>
 <script>
-// 크리스마스 테마: 한국 시간 12월 1일 ~ 1월 5일에 자동으로 켜짐
+// 시즌 테마 (한국 시간 기준 자동): 헬로윈 10월 30일~10월 31일, 크리스마스 12월 1일~12월 25일. 그 외 기간은 기본 테마예요.
 (function () {
   var k = new Date(Date.now() + 9 * 3600000), m = k.getUTCMonth() + 1, d = k.getUTCDate();
-  if (!(m === 12 || (m === 1 && d <= 5))) return;
+  var halloween = m === 10 && d >= 30;
+  var xmas = m === 12 && d <= 25;
+  if (!halloween && !xmas) return;
+  var T = halloween ? {
+    css: ':root,:root[data-theme]{--sig:#ff7a1a!important}' +
+      '.hero{background:linear-gradient(135deg,#1a0b2e,#2b1247 55%,#5a2a00)}' +
+      '.upbox,.tv,.games,footer{background-color:#1a0b2e}.up time,#dd-t{color:#ffb454!important}' +
+      '#xmas-b{background:repeating-linear-gradient(135deg,#ff7a1a 0 28px,#1a0b2e 28px 56px);color:#fff;text-align:center;font-weight:800;padding:9px 16px;text-shadow:0 1px 3px rgba(0,0,0,.7)}',
+    ko: "🎃 VANTOR Studios와 함께 해피 헬로윈 👻", en: "🎃 Happy Halloween from VANTOR Studios 👻",
+    icons: ["🎃", "🦇", "👻"]
+  } : {
+    css: ':root,:root[data-theme]{--sig:#d7263d!important}' +
+      '.hero{background:linear-gradient(135deg,#0f3d2e,#0e2247 55%,#5c1020)}' +
+      '.upbox,.tv,.games,footer{background-color:#0f3d2e}.up time,#dd-t{color:#ffd36a!important}' +
+      '#xmas-b{background:repeating-linear-gradient(135deg,#d7263d 0 28px,#1f7a4d 28px 56px);color:#fff;text-align:center;font-weight:800;padding:9px 16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}',
+    ko: "🎄 VANTOR Studios와 함께 메리 크리스마스 🎁", en: "🎄 Merry Christmas from VANTOR Studios 🎁",
+    icons: null
+  };
   var st = document.createElement("style");
-  st.textContent = ':root,:root[data-theme]{--sig:#d7263d!important}' +
-    '.hero{background:linear-gradient(135deg,#0f3d2e,#0e2247 55%,#5c1020)}' +
-    '.upbox,.tv,.games,footer{background-color:#0f3d2e}.up time,#dd-t{color:#ffd36a!important}' +
-    '#xmas-b{background:repeating-linear-gradient(135deg,#d7263d 0 28px,#1f7a4d 28px 56px);color:#fff;text-align:center;font-weight:800;padding:9px 16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}' +
-    '#xmas-s{position:fixed;inset:0;pointer-events:none;z-index:50}';
+  st.textContent = T.css + '#xmas-s{position:fixed;inset:0;pointer-events:none;z-index:50}';
   document.head.appendChild(st);
   var b = document.createElement("div"); b.id = "xmas-b";
-  function text() { b.textContent = document.documentElement.lang === "en" ? "🎄 Merry Christmas from VANTOR Studios 🎁" : "🎄 VANTOR Studios와 함께 메리 크리스마스 🎁"; }
+  function text() { b.textContent = document.documentElement.lang === "en" ? T.en : T.ko; }
   text();
   new MutationObserver(text).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   document.querySelector("nav.top").insertAdjacentElement("afterend", b);
@@ -499,15 +512,18 @@ var RELEASE_DATE = "2027-01-22";
   c.id = "xmas-s"; document.body.appendChild(c);
   function size() { c.width = innerWidth; c.height = innerHeight; }
   size(); addEventListener("resize", size);
-  for (var i = 0; i < 70; i++) f.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, v: .03 + Math.random() * .06 });
+  var n = T.icons ? 28 : 70;
+  for (var i = 0; i < n; i++) f.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, v: .03 + Math.random() * .06, e: T.icons ? T.icons[i % T.icons.length] : null });
   var last = 0;
   (function draw(t) {
     var dt = Math.min(.05, (t - last) / 1000) || 0; last = t;
     x.clearRect(0, 0, c.width, c.height);
-    x.fillStyle = "rgba(255,255,255,.9)"; x.strokeStyle = "rgba(120,160,220,.5)";
+    x.fillStyle = "rgba(255,255,255,.9)"; x.strokeStyle = "rgba(120,160,220,.5)"; x.textAlign = "center"; x.textBaseline = "middle";
     f.forEach(function (p) {
       p.y = (p.y + p.v * dt) % 1;
-      x.beginPath(); x.arc(p.x * c.width + Math.sin(t / 1500 + p.r * 9) * 18, p.y * c.height, p.r, 0, 7); x.fill(); x.stroke();
+      var px = p.x * c.width + Math.sin(t / 1500 + p.r * 9) * 18, py = p.y * c.height;
+      if (p.e) { x.font = (14 + p.r * 4) + "px serif"; x.fillText(p.e, px, py); }
+      else { x.beginPath(); x.arc(px, py, p.r, 0, 7); x.fill(); x.stroke(); }
     });
     requestAnimationFrame(draw);
   })(0);
