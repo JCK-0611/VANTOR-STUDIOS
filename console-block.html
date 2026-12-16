@@ -1,34 +1,41 @@
-<script>
-(function(){
-  function stop(e){e.preventDefault();e.stopPropagation();return false}
-
-  // block right-click menu
-  document.addEventListener("contextmenu",stop);
-
-  // block F12, Ctrl/Cmd+Shift+I/J/C, Ctrl/Cmd+U, Cmd+Option+I/J/U
-  document.addEventListener("keydown",function(e){
-    var k=e.code,c=e.ctrlKey||e.metaKey;
-    if(k==="F12"||
-       (c&&e.shiftKey&&(k==="KeyI"||k==="KeyJ"||k==="KeyC"))||
-       (c&&k==="KeyU")||
-       (e.metaKey&&e.altKey&&(k==="KeyI"||k==="KeyJ"||k==="KeyU"))){
-      return stop(e);
-    }
-  },true);
-
-  // cover the page while dev tools look open (window size check)
-  var box;
-  function warn(on){
-    if(on&&!box){
-      box=document.createElement("div");
-      box.style.cssText="position:fixed;inset:0;z-index:99999;background:#0e2247;color:#fff;display:grid;place-items:center;font:700 20px sans-serif;text-align:center;padding:24px";
-      box.textContent="Developer tools are not allowed on this page. Please close them.";
-      document.body.appendChild(box);
-    }else if(!on&&box){box.remove();box=null}
+(function () {
+  function stop(e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return false;
   }
-  setInterval(function(){
-    var open=window.outerWidth-window.innerWidth>160||window.outerHeight-window.innerHeight>160;
-    warn(open);
-  },700);
+
+  function isBlocked(e) {
+    var code = e.code || "";
+    var key = (e.key || "").toLowerCase();
+    var n = e.keyCode;
+    function is(letter) {
+      return code === "Key" + letter.toUpperCase() ||
+             key === letter || n === letter.toUpperCase().charCodeAt(0);
+    }
+    var c = e.ctrlKey || e.metaKey;
+    if (code === "F12" || key === "f12" || n === 123) return true;
+    if (c && e.shiftKey && (is("i") || is("j") || is("c") || is("k"))) return true;
+    if (e.metaKey && e.altKey && (is("i") || is("j") || is("c") || is("u"))) return true;
+    if (c && (is("u") || is("s"))) return true;
+    return false;
+  }
+
+  ["keydown", "keypress", "keyup"].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (isBlocked(e)) return stop(e);
+    }, true);
+  });
+  window.addEventListener("contextmenu", stop, true);
+  var locked = false;
+  setInterval(function () {
+    if (locked || document.hidden) return;
+    var t = performance.now();
+    debugger;
+    if (performance.now() - t > 200 && document.body) {
+      locked = true;
+      document.body.innerHTML =
+        '<div style="position:fixed;inset:0;background:#0e2247;color:#fff;display:grid;place-items:center;font:700 20px sans-serif;text-align:center;padding:24px">개발자 도구를 닫고 새로고침해 주세요.</div>';
+    }
+  }, 1000);
 })();
-</script>
