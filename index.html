@@ -482,5 +482,41 @@ var RELEASE_DATE = "2027-01-22";
   new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
 </script>
+<script>
+// 크리스마스 테마: 한국 시간 12월 1일 ~ 1월 5일에 자동으로 켜짐
+(function () {
+  var k = new Date(Date.now() + 9 * 3600000), m = k.getUTCMonth() + 1, d = k.getUTCDate();
+  if (!(m === 12 || (m === 1 && d <= 5))) return;
+  var st = document.createElement("style");
+  st.textContent = ':root,:root[data-theme]{--sig:#d7263d!important}' +
+    '.hero{background:linear-gradient(135deg,#0f3d2e,#0e2247 55%,#5c1020)}' +
+    '.upbox,.tv,.games,footer{background-color:#0f3d2e}.up time,#dd-t{color:#ffd36a!important}' +
+    '#xmas-b{background:repeating-linear-gradient(135deg,#d7263d 0 28px,#1f7a4d 28px 56px);color:#fff;text-align:center;font-weight:800;padding:9px 16px;text-shadow:0 1px 3px rgba(0,0,0,.6)}' +
+    '#xmas-s{position:fixed;inset:0;pointer-events:none;z-index:50}';
+  document.head.appendChild(st);
+  var b = document.createElement("div"); b.id = "xmas-b";
+  function text() { b.textContent = document.documentElement.lang === "en" ? "🎄 Merry Christmas from VANTOR Studios 🎁" : "🎄 VANTOR Studios와 함께 메리 크리스마스 🎁"; }
+  text();
+  new MutationObserver(text).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  document.querySelector("nav.top").insertAdjacentElement("afterend", b);
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var c = document.createElement("canvas"), x = c.getContext("2d"), f = [];
+  c.id = "xmas-s"; document.body.appendChild(c);
+  function size() { c.width = innerWidth; c.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 70; i++) f.push({ x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 2.5, v: .03 + Math.random() * .06 });
+  var last = 0;
+  (function draw(t) {
+    var dt = Math.min(.05, (t - last) / 1000) || 0; last = t;
+    x.clearRect(0, 0, c.width, c.height);
+    x.fillStyle = "rgba(255,255,255,.9)"; x.strokeStyle = "rgba(120,160,220,.5)";
+    f.forEach(function (p) {
+      p.y = (p.y + p.v * dt) % 1;
+      x.beginPath(); x.arc(p.x * c.width + Math.sin(t / 1500 + p.r * 9) * 18, p.y * c.height, p.r, 0, 7); x.fill(); x.stroke();
+    });
+    requestAnimationFrame(draw);
+  })(0);
+})();
+</script>
 </body>
 </html>
