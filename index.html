@@ -1,10 +1,13 @@
+
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VANTOR Studios</title>
-<meta name="claude:search" content="한국 프로그래머들이 만든 게임 회사 VANTOR Studios 소개 페이지. 한국어와 영어 전환, 라이트와 다크 모드, 번호가 붙은 전체 화면 메뉴, FPS, 레이싱, RPG, 공부용 웹 등 장르 소개, 트레일러 영상, 슬로건 CREATE. COMPETE. CONQUER., 하는 일, 게임 소식 자리, 디스코드, 유튜브, 깃허브 링크, 이메일 문의 양식이 있는 네이비 색상의 한 페이지 게임 스튜디오 홈페이지입니다.">
+<meta name="claude:search" content="한국 프로그래머들이 만든 게임 회사 VANTOR Studios 소개 페이지. 한국어와 영어 전환, 라이트와 다크 모드, 번호가 붙은 전체 화면 메뉴, FPS, 레이싱, RPG, 공부용 웹 등 장르 소개, 트레일러 영상, 업데이트 소식 칸, 슬로건 CREATE. COMPETE. CONQUER., 하는 일, 게임 소식 자리, 디스코드, 유튜브, 깃허브 링크, 장르별(에듀케이션, RPG, FPS, 드라이빙, 리듬, 액션, 어드벤처)로 게임을 모아 둔 VANTOR Publishing 페이지(게임 검색 가능), 이메일 문의 양식이 있는 네이비 색상의 한 페이지 게임 스튜디오 홈페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
@@ -81,6 +84,35 @@ h2::after{content:"";display:block;width:56px;height:5px;margin-top:14px;backgro
 a.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;padding:8px}
 a.slot:hover{border-color:var(--sig);background:rgba(61,123,255,.14)}
 .slot small{font:500 13px/1.45 "Noto Sans KR",sans-serif;letter-spacing:0;color:#c9d6ee;padding:0 6px}
+.btn.pub{background:var(--sig);border-color:var(--sig);color:#fff}
+body.pub header.hero,body.pub #home{display:none}
+.pubhead{padding-top:40px;min-height:70vh}
+.back{display:inline-block;margin-bottom:28px;font-weight:500;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--sig)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tabs button{font:500 15px/1 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:10px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--sig);color:#fff;border-color:var(--sig)}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gc{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--card);border:1px solid var(--rule);padding:24px;clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);transition:border-color .2s}
+.gc:hover{border-color:var(--sig)}
+.gc small{color:var(--sig);font-weight:800;font-size:13px;letter-spacing:.06em}
+.gc h3{margin:0;font-size:22px;font-weight:800}
+.gc p{margin:0;color:var(--mute)}
+.gc span{color:var(--mute);font-size:14px}
+.gc i{margin-top:auto;font-style:normal;font-weight:800;color:var(--sig)}
+.none{color:var(--mute)}
+.sbox{position:relative;max-width:420px;margin:0 0 18px}
+.sbox svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.sbox input{padding-left:42px}
+.upbox{position:relative;min-height:220px;align-content:center;background:var(--navy);color:#fff;overflow:hidden;padding:36px;display:grid;gap:22px;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 30px) 100%,0 100%);box-shadow:0 24px 60px rgba(14,34,71,.25)}
+.upbox::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1.2px,transparent 1.4px);background-size:28px 28px;pointer-events:none}
+.upbox>*{position:relative}
+.up{border-left:4px solid var(--sig);padding:2px 0 2px 18px}
+.up time{font:500 13px/1 var(--disp);letter-spacing:.08em;color:#8fb2ff}
+.up h3{margin:8px 0 6px;font-size:22px;font-weight:800}
+.up p{margin:0;color:#c9d6ee;white-space:pre-line}
+.up a{display:inline-block;margin-top:10px;color:#fff;font-weight:800}
+.upe{text-align:center;color:#c9d6ee}
 .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
 form{display:grid;gap:16px}
 label{display:grid;gap:6px;font-weight:500}
@@ -117,7 +149,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .menu:not([hidden]) a.mi{animation:mi .4s cubic-bezier(.2,.7,.2,1) both}
 .menu:not([hidden]) a.mi:nth-of-type(2){animation-delay:.04s}.menu:not([hidden]) a.mi:nth-of-type(3){animation-delay:.08s}.menu:not([hidden]) a.mi:nth-of-type(4){animation-delay:.12s}.menu:not([hidden]) a.mi:nth-of-type(5){animation-delay:.16s}.menu:not([hidden]) a.mi:nth-of-type(6){animation-delay:.2s}.menu:not([hidden]) a.mi:nth-of-type(7){animation-delay:.24s}
 .btn{transition:transform .15s}.btn:hover{transform:translateY(-3px)}}
-@media (max-width:820px){.hero-grid,.contact{grid-template-columns:1fr}.stage{justify-self:start;max-width:300px}.steps{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.nav-r{gap:10px}.nav-r a.link{display:none}.games{padding:30px 22px}.hero{padding-bottom:120px}}
+@media (max-width:820px){.gg{grid-template-columns:1fr}.hero-grid,.contact{grid-template-columns:1fr}.stage{justify-self:start;max-width:300px}.steps{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.nav-r{gap:10px}.nav-r a.link{display:none}.games{padding:30px 22px}.hero{padding-bottom:120px}}
 </style>
 </head>
 <body>
@@ -130,7 +162,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="nav-r">
       <a class="link" href="#about" data-i="nav_about"></a>
       <a class="link" href="#trailer" data-i="nav_trailer"></a>
-      <a class="link" href="#games" data-i="nav_games"></a>
+      <a class="link" href="#updates" data-i="nav_up"></a>
+      <a class="link" href="#publishing" data-i="nav_games"></a>
       <a class="link" href="https://discord.gg/a86FJyfwU" target="_blank" rel="noopener" data-i="nav_dc"></a>
       <a class="link" href="#contact" data-i="nav_contact"></a>
       <button class="theme" id="th" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
@@ -152,6 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn ghost" href="https://discord.gg/a86FJyfwU" target="_blank" rel="noopener" data-i="dc"></a>
         <a class="btn ghost" href="#contact" data-i="nav_contact"></a>
       </div>
+      <div class="btns" style="margin-top:14px"><a class="btn pub" href="#publishing">VANTOR Publishing →</a></div>
     </div>
     <div class="stage">
       <svg class="v" viewBox="140 140 320 240" aria-hidden="true"><path fill="#fff" d="M152 152H236L328 282 352 250 395 250 312 365Z"/><path fill="#5b8dff" d="M372 152H447L410 198 318 222 348 186Z"/></svg>
@@ -159,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
 </header>
-<main>
+<main id="home">
   <section class="slogan" aria-label="CREATE. COMPETE. CONQUER.">
     <div class="wrap"><div class="words"><span>CREATE.</span><span>COMPETE.</span><span>CONQUER.</span></div><p class="code">while (true) { create(); compete(); conquer(); }<i></i></p></div>
   </section>
@@ -171,6 +205,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
   </section>
+  <section id="updates">
+    <div class="wrap">
+      <h2 data-i="up_h"></h2>
+      <div class="upbox" id="ups"></div>
+    </div>
+  </section>
   <section id="about">
     <div class="wrap">
       <h2 data-i="do_h"></h2>
@@ -178,17 +218,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <div class="step"><h3 data-i="do1_t"></h3><p data-i="do1_p"></p></div>
         <div class="step"><h3 data-i="do2_t"></h3><p data-i="do2_p"></p></div>
         <div class="step"><h3 data-i="do3_t"></h3><p data-i="do3_p"></p></div>
-      </div>
-    </div>
-  </section>
-  <section id="games">
-    <div class="wrap">
-      <h2 data-i="games_h"></h2>
-      <div class="games">
-        <h3 data-i="games_t"></h3>
-        <p data-i="games_p"></p>
-        <div class="slots"><div class="slot">FPS</div><div class="slot" data-i="g_drive"></div><a class="slot" href="https://jeyoon-and-friends-v1.web.app/" target="_blank" rel="noopener"><span>RPG</span><small data-i="g_rpg"></small><small style="color:#8fa6cf" data-i="g_rpg_by"></small></a><a class="slot" href="https://studyos-nine-gilt.vercel.app/" target="_blank" rel="noopener"><span data-i="g_more"></span><small data-i="g_study"></small></a></div>
-        <a class="btn" href="https://www.youtube.com/@overdrivingkoreans" target="_blank" rel="noopener" data-i="yt2"></a>
       </div>
     </div>
   </section>
@@ -213,20 +242,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 </main>
+<main id="pubview" hidden>
+  <section class="pubhead">
+    <div class="wrap">
+      <a class="back" href="#top" data-i="pub_back"></a>
+      <h1>VANTOR Publishing</h1>
+      <h2 data-i="games_h"></h2>
+      <p class="none" style="margin:-10px 0 6px" data-i="games_t"></p>
+      <p class="none" style="margin:0 0 28px" data-i="games_p"></p>
+      <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search"></div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="gg" id="gg"></div>
+    </div>
+  </section>
+</main>
 <footer><div class="wrap"><span>© 2026 VANTOR Studios. CREATE. COMPETE. CONQUER.</span><a href="#top" data-i="top"></a></div></footer>
 <div class="menu" id="menu" hidden role="dialog" aria-label="Menu">
   <div class="menu-top"><span class="brand">VANTOR</span><button class="theme" id="mc" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <a class="mi" href="#top"><span class="n">01</span><span><b>HOME</b><small data-i="m1"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
   <a class="mi" href="#trailer"><span class="n">02</span><span><b>TRAILER</b><small data-i="m2"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
   <a class="mi" href="#about"><span class="n">03</span><span><b>ABOUT</b><small data-i="m3"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
-  <a class="mi" href="#games"><span class="n">04</span><span><b>GAMES</b><small data-i="m4"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a class="mi" href="#publishing"><span class="n">04</span><span><b>GAMES</b><small data-i="m4"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
   <a class="mi" href="https://discord.gg/a86FJyfwU" target="_blank" rel="noopener"><span class="n">05</span><span><b>DISCORD</b><small data-i="m5"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
   <a class="mi" href="https://www.youtube.com/@overdrivingkoreans" target="_blank" rel="noopener"><span class="n">06</span><span><b>YOUTUBE</b><small data-i="m6"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
   <a class="mi" href="#contact"><span class="n">07</span><span><b>CONTACT</b><small data-i="m7"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  <a class="mi" href="#publishing"><span class="n">08</span><span><b>PUBLISHING</b><small data-i="m8"></small></span><svg class="ch2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
 </div>
 <script>
 var T={
-ko:{nav_about:"소개",nav_trailer:"트레일러",tr_h:"트레일러",tr_empty:"트레일러 영상을 준비하고 있어요",nav_games:"게임",nav_contact:"문의하기",nav_dc:"디스코드",dc:"디스코드 참여하기",c_or:"디스코드에서도 이야기할 수 있어요.",
+ko:{nav_up:"업데이트",up_h:"업데이트",up_empty:"아직 올라온 업데이트가 없어요",up_more:"자세히 보기",pub_search:"게임 찾기",pub_nores:"검색 결과가 없어요.",pub_back:"← VANTOR Studios로 돌아가기",pub_p:"VANTOR Publishing에서 공개하는 게임이에요. 장르를 골라 보세요.",pub_none:"아직 이 장르의 게임이 없어요. 곧 올라와요!",pub_play:"열기",m8:"VANTOR가 만든 게임 모음",nav_about:"소개",nav_trailer:"트레일러",tr_h:"트레일러",tr_empty:"트레일러 영상을 준비하고 있어요",nav_games:"게임",nav_contact:"문의하기",nav_dc:"디스코드",dc:"디스코드 참여하기",c_or:"디스코드에서도 이야기할 수 있어요.",
 m1:"회사 대표 화면",m2:"트레일러 영상",m3:"하는 일 및 소개",m4:"만들고 있는 게임",m5:"디스코드 커뮤니티",m6:"영상과 소식",m7:"문의 및 메일",
 h1:"VANTOR Studios<br>한국 프로그래머들이 만드는 게임",
 hero_p:"만든 게임과 소식은 유튜브와 디스코드에서 만날 수 있어요.",
@@ -238,7 +282,7 @@ do3_t:"공개",do3_p:"완성된 게임과 만드는 과정을 유튜브에서 �
 games_h:"우리의 게임",games_t:"FPS, 레이싱, RPG 그리고 더 많은 게임을 만들어요",
 games_p:"새 게임과 업데이트 소식은 유튜브 채널에 가장 먼저 올라옵니다.",g_drive:"레이싱",g_rpg:"다양한 월드를 탐험하며 친구와 우정을 쌓아보세요",g_more:"공부용 웹",g_study:"문제를 풀고 취약단원을 AI랑 함께 공부해보세요!",
 c_h:"문의하기",c_join:"우리와 함께 하고 싶으면 문의하십시오.",c_name:"이름",c_msg:"하고 싶은 말",c_send:"메일 보내기",c_mail:"이메일",copy:"복사",copied:"복사했어요",top:"맨 위로",subj:"VANTOR Studios 문의"},
-en:{nav_about:"About",nav_trailer:"Trailer",tr_h:"Trailer",tr_empty:"Our trailer video is on the way",nav_games:"Games",nav_contact:"Contact",nav_dc:"Discord",dc:"Join our Discord",c_or:"You can also talk with us on Discord.",
+en:{nav_up:"Updates",up_h:"Updates",up_empty:"No updates yet",up_more:"Read more",pub_search:"Search games",pub_nores:"No results found.",pub_back:"← Back to VANTOR Studios",pub_p:"Games published by VANTOR Publishing. Pick a genre.",pub_none:"No games in this genre yet. Coming soon!",pub_play:"Open",m8:"All the games we publish",nav_about:"About",nav_trailer:"Trailer",tr_h:"Trailer",tr_empty:"Our trailer video is on the way",nav_games:"Games",nav_contact:"Contact",nav_dc:"Discord",dc:"Join our Discord",c_or:"You can also talk with us on Discord.",
 m1:"Company home",m2:"Watch the trailer",m3:"What we do",m4:"Games we make",m5:"Join the community",m6:"Videos and news",m7:"Message us",
 h1:"VANTOR Studios<br>by Korean programmers",
 hero_p:"Find our games and news on YouTube and Discord.",
@@ -248,7 +292,7 @@ do1_t:"Design",do1_p:"We first decide the core idea that players will enjoy the 
 do2_t:"Build",do2_p:"We play as we build, and fix anything that feels off right away.",
 do3_t:"Share",do3_p:"We show finished games and how we make them on YouTube.",
 games_h:"Our games",games_t:"We make FPS, driving, RPG, and more",
-games_p:"News about new games and updates appears on our YouTube channel first.",g_drive:"Driving",g_rpg:"Explore many worlds and build friendships with your friends",g_rpg_by:"Made by jeyoon",g_more:"Study web",g_study:"Solve problems and study your weak units with AI!",
+games_p:"News about new games and updates appears on our YouTube channel first.",g_drive:"Driving",g_rpg:"Explore many worlds and build friendships with your friends",g_more:"Study web",g_study:"Solve problems and study your weak units with AI!",
 c_h:"Contact us",c_join:"If you want to join us, contact us.",c_name:"Name",c_msg:"Your message",c_send:"Send email",c_mail:"Email",copy:"Copy",copied:"Copied",top:"Back to top",subj:"Message to VANTOR Studios"}
 };
 var lang="ko",EM="flameflags676767@gmail.com,ukyeong1234@gmail.com";
@@ -261,7 +305,7 @@ function setLang(l){
   lang=l;document.documentElement.lang=l;
   document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=T[l][e.dataset.i]});
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false")});
-  mail();
+  mail();document.getElementById("q").placeholder=T[l].pub_search;renderPub();renderUp();
   try{localStorage.setItem("vantor-lang",l)}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
@@ -292,9 +336,49 @@ var TRAILER="",POSTER="";
   else{el=document.createElement("video");el.src=TRAILER;el.controls=true;el.playsInline=true;el.preload="metadata";if(POSTER)el.poster=POSTER}
   tv.appendChild(el);document.getElementById("tve").hidden=true;
 })();
+/* VANTOR Publishing 게임 추가 방법: 아래 GAMES 목록에 한 줄씩 넣으세요.
+   cat: edu(에듀케이션) | rpg | fps | drive(드라이빙) | rhythm(리듬) | action(액션) | adv(어드벤처)
+   title: 게임 이름(ko, en), ko/en: 한 줄 설명, url: 게임 주소 */
+var GAMES=[
+{cat:"edu",title:{ko:"공부용 웹",en:"Study web"},ko:"문제를 풀고 취약단원을 AI랑 함께 공부해보세요!",en:"Solve problems and study your weak units with AI!",url:"https://studyos-nine-gilt.vercel.app/"},
+{cat:"rpg",title:{ko:"Jeyoon & Friends",en:"Jeyoon & Friends"},ko:"다양한 월드를 탐험하며 친구와 우정을 쌓아보세요",en:"Explore many worlds and build friendships with your friends",url:"https://jeyoon-and-friends-v1.web.app/"}
+];
+var CATS=[["all","전체","All"],["edu","에듀케이션","Education"],["rpg","RPG","RPG"],["fps","FPS","FPS"],["drive","드라이빙","Driving"],["rhythm","리듬","Rhythm"],["action","액션","Action"],["adv","어드벤처","Adventure"]];
+var cat="all";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function renderPub(){
+  var k=lang==="ko"?1:2;
+  document.getElementById("tabs").innerHTML=CATS.map(function(c){return '<button type="button" role="tab" data-c="'+c[0]+'" aria-selected="'+(c[0]===cat)+'">'+c[k]+'</button>'}).join("");
+  var qv=document.getElementById("q").value.trim().toLowerCase();
+  var list=GAMES.filter(function(g){return (cat==="all"||g.cat===cat)&&(!qv||(g.title.ko+" "+g.title.en+" "+g.ko+" "+g.en).toLowerCase().indexOf(qv)>-1)}),gg=document.getElementById("gg");
+  if(!list.length){gg.innerHTML='<p class="none">'+(qv?T[lang].pub_nores:T[lang].pub_none)+'</p>';return}
+  gg.innerHTML=list.map(function(g){
+    var cn=CATS.filter(function(c){return c[0]===g.cat})[0];
+    return '<a class="gc" href="'+esc(g.url)+'" target="_blank" rel="noopener"><small>'+esc(cn?cn[k]:"")+'</small><h3>'+esc(g.title[lang])+'</h3><p>'+esc(g[lang])+'</p>'+'<i>'+T[lang].pub_play+' →</i></a>';
+  }).join("");
+}
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){cat=b.dataset.c;renderPub()}});
+document.getElementById("q").addEventListener("input",renderPub);
+/* 업데이트 올리는 법: 아래 UPDATES 목록 맨 위에 한 덩어리씩 추가하세요(최신 글이 위).
+   예: {date:"2026-12-20",title:{ko:"제목",en:"Title"},text:{ko:"내용",en:"Text"},url:"https://자세히 볼 주소(없으면 빼도 됨)"}, */
+var UPDATES=[
+];
+function renderUp(){
+  var box=document.getElementById("ups");
+  if(!UPDATES.length){box.innerHTML='<div class="upe">'+T[lang].up_empty+'</div>';return}
+  box.innerHTML=UPDATES.map(function(u){return '<article class="up"><time>'+esc(u.date)+'</time><h3>'+esc(u.title[lang])+'</h3><p>'+esc(u.text[lang])+'</p>'+(u.url?'<a href="'+esc(u.url)+'" target="_blank" rel="noopener">'+T[lang].up_more+' →</a>':'')+'</article>'}).join("");
+}
 var start="ko";
 try{var s=localStorage.getItem("vantor-lang");if(s==="ko"||s==="en")start=s;else if(!/^ko/i.test(navigator.language||""))start="en"}catch(e){}
 setLang(start);
+function route(){
+  var h=location.hash,p=h==="#publishing";
+  document.body.classList.toggle("pub",p);
+  document.getElementById("pubview").hidden=!p;
+  document.title=p?"VANTOR Publishing":"VANTOR Studios";
+  if(p){scrollTo(0,0)}else if(h.length>1){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}
+}
+addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
